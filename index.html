@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>For Shirl</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #fff7e6;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 30% 20%, #ffb37a 0%, transparent 45%),
+      radial-gradient(ellipse at 75% 80%, #d4af37 0%, transparent 50%),
+      linear-gradient(135deg, #6b1839 0%, #a52759 45%, #c25a3a 100%);
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .stage {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 720px;
+    animation: rise 1.2s ease-out;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hint {
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 1.5rem;
+    color: #ffd98a;
+  }
+
+  h1 {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-weight: normal;
+    font-size: clamp(2.8rem, 7vw, 4.8rem);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 0 60px rgba(255, 200, 120, 0.3);
+  }
+
+  .for-shirl {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    opacity: 0.85;
+    margin-bottom: 3rem;
+    color: #ffe8b8;
+  }
+
+  button.play {
+    background: linear-gradient(145deg, #ffd770 0%, #d4a017 100%);
+    border: none;
+    color: #4a1525;
+    padding: 1.2rem 3.2rem;
+    font-family: 'Georgia', serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(255, 215, 100, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  button.play:hover, button.play:focus {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.45),
+      0 0 40px rgba(255, 215, 100, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    outline: none;
+  }
+
+  button.play:active {
+    transform: translateY(0) scale(1);
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,215,100,0.4), 0 0 0 0 rgba(255,215,100,0.5), inset 0 1px 0 rgba(255,255,255,0.5); }
+    50%      { box-shadow: 0 8px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,215,100,0.4), 0 0 30px 8px rgba(255,215,100,0.0), inset 0 1px 0 rgba(255,255,255,0.5); }
+  }
+
+  /* Floating sparkles */
+  .sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #fff5cc 0%, #ffd770 50%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: float 7s linear infinite;
+  }
+
+  @keyframes float {
+    0%   { transform: translateY(110vh) scale(0.6); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Video stage */
+  .video-stage {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .video-stage.visible {
+    display: flex;
+    opacity: 1;
+  }
+
+  .video-stage video {
+    max-width: 95vw;
+    max-height: 95vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 80px rgba(255, 200, 120, 0.2);
+  }
+
+  .replay {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 215, 100, 0.15);
+    border: 1px solid rgba(255, 215, 100, 0.5);
+    color: #ffd770;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 1rem;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 11;
+  }
+
+  .replay.visible {
+    opacity: 1;
+  }
+
+  .replay:hover {
+    background: rgba(255, 215, 100, 0.25);
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="splash">
+  <div class="hint">A little something</div>
+  <h1>Your Whimsical Greeting</h1>
+  <div class="for-shirl">for Shirl</div>
+  <button class="play" id="playBtn" aria-label="Play your whimsical greeting">
+    Unwrap &nbsp;✨
+  </button>
+</div>
+
+<div class="video-stage" id="videoStage">
+  <video id="video" playsinline preload="auto" controls>
+    <source src="birthday.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+<button class="replay" id="replayBtn" aria-label="Watch again">Watch again</button>
+
+<script>
+  // Sparkles
+  const body = document.body;
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDelay = (Math.random() * 7) + 's';
+    s.style.animationDuration = (5 + Math.random() * 4) + 's';
+    const size = 4 + Math.random() * 10;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    body.appendChild(s);
+  }
+
+  const splash = document.getElementById('splash');
+  const stage = document.getElementById('videoStage');
+  const video = document.getElementById('video');
+  const playBtn = document.getElementById('playBtn');
+  const replayBtn = document.getElementById('replayBtn');
+
+  function playGreeting() {
+    splash.style.transition = 'opacity 0.5s ease';
+    splash.style.opacity = '0';
+    setTimeout(() => {
+      splash.style.display = 'none';
+      stage.classList.add('visible');
+      video.currentTime = 0;
+      const p = video.play();
+      if (p && p.catch) {
+        p.catch(err => console.warn('autoplay blocked', err));
+      }
+    }, 500);
+  }
+
+  playBtn.addEventListener('click', playGreeting);
+
+  video.addEventListener('ended', () => {
+    replayBtn.classList.add('visible');
+  });
+
+  video.addEventListener('play', () => {
+    replayBtn.classList.remove('visible');
+  });
+
+  replayBtn.addEventListener('click', () => {
+    video.currentTime = 0;
+    video.play();
+  });
+</script>
+
+</body>
+</html>
